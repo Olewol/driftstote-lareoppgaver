@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serverrommet — sett opp Windows Server</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="shell">
+<script>window.GAME = {
+  id: 'serverrom',
+  room: 'SERVERROM',
+  title: 'Serverrommet — sett opp Windows Server',
+  story: 'Du står inne i serverrommet. Døren er låst med en digital kode som du må låse opp etappe for etasse. Oppgaven er å sette opp Windows Server riktig fra bunnen av. Etter hver etappe får du et kort reflekterende spørsmål.',
+  stages: [
+    {
+      id: 's1_utgave',
+      title: 'Velg riktig Windows Server-utgave',
+      prompt: 'Du skal installere Windows Server på en fysisk maskin som kun skal kjøre servertjenester. Ingen bruker skal logge på med et vanlig skrivebord. Hvilken installasjonstype passer best?',
+      type: 'mc',
+      options: ['Windows Server med Desktop Experience (fullt skrivebord)', 'Windows Server Core (slank, kun kommandolinje og servertjenester)', 'Windows 11 som midlertidig server'],
+      correct: 1,
+      hints: ['Tenk på hva maskinen skal brukes til: bare servertjenester, eller også et vanlig skrivebord?', 'Den slankere installasjonen har mindre som kan angripes og bruker færre ressurser.', 'Velg mellom en installasjon med fullt grafisk skrivebord og en som hovedsakelig styres via kommandolinje.'],
+      reflection: ['Hvorfor er en slank server-installasjon ofte tryggere enn en med fullt skrivebord?', 'Hvilke tjenester trenger egentlig et grafisk skrivebord for å kjøre?']
+    },
+    {
+      id: 's2_passord',
+      title: 'Sett et trygt administrator-passord',
+      prompt: 'Det lokale administrator-kontoet trenger et passord som oppfyller grunnleggende krav. Hvilket av disse passordene oppfyller kravene (minst 12 tegn, stor og liten bokstav, minst ett tall, minst ett spesialtegn)?',
+      type: 'mc',
+      options: ['Passord123', 'S3kret!Admin2024', 'admin', 'woldit2024'],
+      correct: 1,
+      hints: ['Tolv tegn er minimum, og passordet må blandet store og små bokstaver, tall og spesialtegn.', 'Ett tall på slutten er ofte ikke nok; bland tegnene gjennom hele passordet.', 'Unngå vanlige ord eller sekvenser som 1234 eller qwerty.'],
+      reflection: ['Hva skjer med sikkerheten hvis administrator-passordet er svakt?', 'Hvorfor bør standardadministratorkontoet ikke brukes til daglig arbeid?']
+    },
+    {
+      id: 's3_navn',
+      title: 'Gi maskinen et navn og plass den',
+      prompt: 'Hver datamaskin i et nettverk trenger et unikt navn. Du skal også bestemme om maskinen skal stå i en arbeidsgruppe eller bli medlem av et domene. Hva velger du for en server som skal administreres sentralt?',
+      type: 'mc',
+      options: ['La den stå i en arbeidsgruppe', 'Koble den til et domene som kontrolleres av en domenekontrollør', 'Gi den samme navnet som en annen maskin i nettverket'],
+      correct: 1,
+      hints: ['En arbeidsgruppe passer for noen få fristående maskiner; et domene passer når mange maskiner skal administreres samlet.', 'For sentral administrasjon trenger du en domenekontrollør.', 'Maskinnavnet må være unikt i nettverket.'],
+      reflection: ['Hva er fordelen med å administrere maskiner via et domene istedenfor enkeltvis?', 'Hva kreves det av for at en maskin kan bli med i et domene?']
+    },
+    {
+      id: 's4_ip',
+      title: 'Konfigurer en statisk IP-adresse',
+      prompt: 'En server bør ha en fast adresse så andre enheter alltid finner den. Nettverket bruker 10.0.0.0/24. Velg riktig kombinasjon av IP-adresse, undernettmaske og standardgateway for serveren.',
+      type: 'mc',
+      options: ['IP 10.0.0.50, mask 255.255.255.0, gateway 10.0.0.1', 'IP 192.168.1.50, mask 255.255.255.0, gateway 10.0.0.1', 'IP 10.0.0.50, mask 255.0.0.0, gateway 10.0.0.1'],
+      correct: 0,
+      hints: ['IP-adressen må tilhøre samme undernett som resten av nettverket (10.0.0.0/24).', 'Undernettmasken 255.255.255.0 passer til /24.', 'Standardgateway er normalt den første adressen i undernettet, ofte .1.'],
+      reflection: ['Hvorfor bør en server ha en statisk IP istedenfor en adresse den får automatisk?', 'Hva skjer om to maskiner får samme IP-adresse?']
+    },
+    {
+      id: 's5_dns',
+      title: 'Installer og konfigurér Domain Name System',
+      prompt: 'Maskinen skal kunne oversette domenenavn til IP-adresser for andre enheter i nettverket. Hvilken serverrolle må du installere?',
+      type: 'mc',
+      options: ['Domain Name System (DNS)', 'Dynamic Host Configuration Protocol (DHCP)', 'File and Storage Services'],
+      correct: 0,
+      hints: ['Tenk på hvilken tjeneste som matcher navn til IP-adresser.', 'DNS brukes av nærmest all nettverkstrafikk for å finne tjenester.', 'Rollen har samme navn som systemet den betjener.'],
+      reflection: ['Hva skjer med nettverket hvis DNS-tjenesten slutte å fungere?', 'Hvorfor vil en bedrift ofte ha sin egen DNS-server internt?']
+    },
+    {
+      id: 's6_dhcp',
+      title: 'Installer Dynamic Host Configuration Protocol',
+      prompt: 'Du vil at klientmaskiner skal få IP-adresser automatisk, men kun fra et bestemt område. Hvilken rolle installerer du, og hva oppretter du i den?',
+      type: 'mc',
+      options: ['DHCP — opprett et omfang (scope)', 'DNS — opprett en søkesone', 'Active Directory — opprett en bruker'],
+      correct: 0,
+      hints: ['Tenk på hvilken tjeneste som deler ut IP-adresser til klienter.', 'Et omfang definerer hvilke adresser som kan gis ut.', 'Rollen handler om automatisk adressering, ikke om navn eller brukere.'],
+      reflection: ['Hva er fordelen med automatisk IP-delings fremfor manuell på hver maskin?', 'Hva må du unngå når du velger adresseområde for et omfang?']
+    },
+    {
+      id: 's7_ad',
+      title: 'Gjør maskinen til domenekontrollør',
+      prompt: 'Du vil samle brukerkontoer, maskiner og rettigheter på ett sted. Hvilken rolle må installeres for å gjøre maskinen til en domenekontrollør?',
+      type: 'mc',
+      options: ['Active Directory Domain Services', 'Print and Document Services', 'Web Server (IIS)'],
+      correct: 0,
+      hints: ['Denne rollen lagrer brukerkontoer, maskiner og rettigheter i en katalogtjeneste.', 'Den gjør maskinen til en domenekontrollør som andre maskiner kan koble til.', 'Rollen har samme navn som den katalogtjenesten den forvalter.'],
+      reflection: ['Hva betyr det at en maskin blir en domenekontrollør?', 'Hvilke typer objekter kan lagres i denne katalogtjenesten?']
+    },
+    {
+      id: 's8_brukere',
+      title: 'Opprett brukere og organisering',
+      prompt: 'Du har opprettet domenekontrolløren. Nå må du opprette kontoer for de som jobber med IT-drift, og organisere dem slik at regler kan tilpasses per gruppe. Hva oppretter du først?',
+      type: 'mc',
+      options: ['Organisasjonsenheter (OU) og deretter brukerkontoer i dem', 'Kun én administrator-konto for alle', 'Lagre alle brukerne i én stor mappe uten underdeling'],
+      correct: 0,
+      hints: ['Organisasjonsenheter gjør det mulig å regle ulike grupper forskjellig.', 'Før du legger brukeren på rett plass, må du ha plassen klar.', 'Unngå å gi alle samme rettigheter uansett rolle.'],
+      reflection: ['Hvorfor er det nyttig å dele brukerne inn i ulike organisasjonsenheter?', 'Hva er risikoen med at alle brukerne har administrator-rettigheter?']
+    },
+    {
+      id: 's9_policy',
+      title: 'Konfigurer en policy for passord',
+      prompt: 'Du vil at alle brukerpassord i domenet skal byttes jevnlig og ikke gjenbrukes for ofte. Hvilket verktøy bruker du for å sette slike regler for mange maskiner samtidig?',
+      type: 'mc',
+      options: ['Gruppepolicy (Group Policy Object)', 'Kontrollpanel på hver maskin', 'Notatblokk og e-post til alle brukere'],
+      correct: 0,
+      hints: ['Tenk på ett verktøy som styrer innstillinger for mange maskiner fra ett sted.', 'Policyen gjelder for alle som tilhører området den er knyttet til.', 'Det er ikke meningen at hver enkelt bruker skal endre det manuelt.'],
+      reflection: ['Hva er fordelen med å styre passordregler sentralt istedenfor på hver maskin?', 'Hva skjer hvis policyen er for streng eller for svak?']
+    },
+    {
+      id: 's10_backup',
+      title: 'Sett opp sikkerhetskopiering',
+      prompt: 'Du vil beskytte serveren mot datatap hvis maskinen går ned. Hvilket innebygd verktøy kan lage sikkerhetskopier av systemet og dataene?',
+      type: 'mc',
+      options: ['Sikkerhetskopiering for Windows Server', 'Søk i Start-menyen', 'Kopier filer til et USB-minne manuelt hver dag'],
+      correct: 0,
+      hints: ['Tenk på et innebygd verktøy som kan kopiere hele systemet og dataene.', 'Verktøyet kan lagre kopien på en annen plass enn serveren selv.', 'Manuell kopiering er ikke pålitelig nok for en driftsserver.'],
+      reflection: ['Hvorfor bør sikkerhetskopien lagres annet sted enn på selve serveren?', 'Hvor ofte bør du teste at en sikkerhetskopi faktisk kan gjenopprettes?']
+    },
+    {
+      id: 's11_fjern',
+      title: 'Aktiver fjernadministrasjon',
+      prompt: 'Du vil administrere serveren fra en annen datamaskin i nettverket. Hva må du aktivere for å koble til og styre serveren på avstand?',
+      type: 'mc',
+      options: ['Fjernadministrasjon / PowerShell-fjernkobling', 'Slå av brannmuren helt', 'Koble et skjermkabel direkte til serveren hver gang'],
+      correct: 0,
+      hints: ['Du trenger en måte å koble til maskinen over nettverket uten å stå foran den.', 'Dette er et innebygd alternativ for å kjøre kommandoer på en annen maskin.', 'Å slå av brannmuren er ikke en trygg løsning.'],
+      reflection: ['Hva er fordelen med å administrere flere servere fra ett sted?', 'Hva må du tenke på for at fjernkoblingen skal være trygg?']
+    },
+    {
+      id: 's12_bekreft',
+      title: 'Bekreft at alt fungerer',
+      prompt: 'Før du kan gå ut av serverrommet, må du bekrefte at de viktigste tjenestene kjører. Hvilket av disse er det viktigste å sjekke sist?',
+      type: 'mc',
+      options: ['At domenekontrolløren, DNS og DHCP svarer, og at du kan koble til maskinen på avstand', 'At skjermbakgrunnen er riktig farge', 'At Notatblokk åpner raskt'],
+      correct: 0,
+      hints: ['Tenk på hvilke tjenester nettverket avhenger av for å fungere.', 'Du må kunne nå maskinen fra en annen plass for å administrere den.', 'Utseendet på skjermen har ingen betydning for drift.'],
+      reflection: ['Hva betyr det at en tjeneste «svarer»?', 'Hvordan vet du at oppsettet faktisk fungerer i praksis?']
+    }
+  ]
+};</script>
+<script src="../assets/engine.js"></script>
+</div>
+</body>
+</html>

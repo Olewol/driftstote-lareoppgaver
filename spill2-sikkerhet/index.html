@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sikkerhetsbrudd — sikre systemet</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="shell">
+<script>window.GAME = {
+  id: 'sikkerhet',
+  room: 'SIKKERHET',
+  title: 'Sikkerhetsbrudd — sikre systemet',
+  story: 'Et sikkerhetsbrudd har blitt oppdaget i nettverket. Du må finne ut hva som skjedde, lukke hullene og gjøre systemet hardere å angripe. Hver etappe gir deg et skritt nærmere kontroll.',
+  stages: [
+    {
+      id: 'k1_logg',
+      title: 'Finn mistanken i loggene',
+      prompt: 'Du åpner sikkerhetsloggene etter mistenkelig aktivitet. Hvilket av disse er det sterkeste tegnet på at noen har forsøkt å bryte seg inn?',
+      type: 'mc',
+      options: ['Mange mislykkede innloggingsforsøk fra samme adresse på kort tid', 'En bruker åpnet en dokumentfil', 'Maskinen startet opp på nytt etter en oppdatering'],
+      correct: 0,
+      hints: ['Tenk på oppførsel som skiller seg ut fra vanlig brukeraktivitet.', 'Gjentatte feil ved innlogging fra samme sted er et klassisk varseltegn.', 'En omstart eller en åpnet fil er ikke nødvendigvis et angrep.'],
+      reflection: ['Hvorfor er det viktig å lagre loggene et sted angriperen ikke kan slette dem?', 'Hva kan du lære av tidspunktet for aktiviteten i loggene?']
+    },
+    {
+      id: 'k2_passord',
+      title: 'Vurder passordpolicyen',
+      prompt: 'Du ser at mange kontoer har korte, enkle passord som aldri byttes. Hva bør du gjøre for å forbedre det?',
+      type: 'mc',
+      options: ['Innfør krav om lengre, komplexe passord og jevnlig bytte', 'La alle beholde passordet sitt så lenge de vil', 'Send samme passord til alle på e-post'],
+      correct: 0,
+      hints: ['Korte passord er lett å gjette eller knække med automatiske verktøy.', 'Reglene bør gjelde for alle kontoer, ikke bare noen få.', 'Å dele passord på e-post gjør situasjonen verre, ikke bedre.'],
+      reflection: ['Hva skjer med sikkerheten når et passord brukes på mange tjenester samtidig?', 'Hvor ofte bør passord byttes i en driftstilstand?']
+    },
+    {
+      id: 'k3_porter',
+      title: 'Se hvilke porter som er åpne',
+      prompt: 'Du skanner maskinen og ser flere åpne nettverksporter som ikke trengs. Hva gjør du med dem?',
+      type: 'mc',
+      options: ['Lukk portene som ikke er nødvendige for drift', 'La dem stå åpne til påske', 'Åpne enda flere porter for å være på den trygge siden'],
+      correct: 0,
+      hints: ['Hver åpne port er et mulig angrepspunkt som angriperen kan prøve.', 'Åpne bare det som faktisk trengs for at tjenestene skal virke.', 'Flere åpne porter gir større angrepsflate, ikke mindre.'],
+      reflection: ['Hva menes med «angrepsflate»?', 'Hvordan finner du ut hvilke porter som faktisk trengs?']
+    },
+    {
+      id: 'k4_rettigheter',
+      title: 'Gå gjennom tilganger',
+      prompt: 'Du oppdager at flere vanlige brukere har administrator-rettigheter de ikke trenger. Hva er den riktige fremgangsmåten?',
+      type: 'mc',
+      options: ['Fjern unødvendige administrator-rettigheter og gi bare det som trengs', 'Gi alle administrator-rettigheter så det ikke blir klager', 'La det være som det er, det fungerer jo'],
+      correct: 0,
+      hints: ['Færre med høye rettigheter betyr mindre skade om en konto blir kompromittert.', 'Prinsippet er å gi bare tilgang til det brukeren trenger for arbeidet.', 'Administrator-rettigheter bør ikke gis «bare for å være snill».'],
+      reflection: ['Hva er risikoen hvis en vanlig brukerkonto med administrator-rettigheter blir hacket?', 'Hva kalles det når man bare gir den tilgangen som faktisk trengs?']
+    },
+    {
+      id: 'k5_brannmur',
+      title: 'Gjennomgå brannmuren',
+      prompt: 'Brannmuren har flere regler som tillater trafikke fra hele internett til internt system. Hva bør du justere?',
+      type: 'mc',
+      options: ['Stram opp reglene så bare nødvendig trafikke fra kjente kilder tillates', 'Fjern alle regler og la all trafikke passere', 'Behold reglene som de er'],
+      correct: 0,
+      hints: ['Brannmuren bør blokkere det meste og bare åpne for det som er nødvendig.', 'Trafikk fra hele internett til interne systemer er som oftest unødvendig og farlig.', 'Å fjerne alle regler kan koble fra nettverket helt.'],
+      reflection: ['Hva er forskjellen på å tillate og å blokkere som utgangspunkt i en brannmur?', 'Hvorfor er det tryggere å starte med å blokkere alt?']
+    },
+    {
+      id: 'k6_phishing',
+      title: 'Kjenne igjen en falsk e-post',
+      prompt: 'Du får en e-post som ser ut til å komme fra IT-avdelingen, med en lenke som ber deg skrive inn brukernavn og passord. Hva gjør du?',
+      type: 'mc',
+      options: ['Ikke klikk lenken; meld meldingen som mulig phishing', 'Skriv inn brukernavn og passord så kontoen ikke stenges', 'Videresend meldingen til alle kolleger'],
+      correct: 0,
+      hints: ['Ekte IT-avdelinger ber som oftest ikke om passord på e-post.', 'Lenken kan føre til en nettside som ser ekte ut men er falsk.', 'Å videresende en mistenkelig melding kan spre faren til flere.'],
+      reflection: ['Hva er de vanligste tegnene på en phishing-melding?', 'Hva bør du gjøre hvis du har klikket på en mistenkelig lenke?']
+    },
+    {
+      id: 'k7_oppdatering',
+      title: 'Oppdaterings- og patchhåndtering',
+      prompt: 'Flere systemer kjører gammel programvare med kjente sikkerhetshull. Hva er den riktige fremgangsmåten?',
+      type: 'mc',
+      options: ['Test og installer sikkerhetsoppdateringer jevnlig', 'Installer aldri oppdateringer, for de kan ødelegge noe', 'Installer alle oppdateringer med én gang uten testing'],
+      correct: 0,
+      hints: ['Kjente hull blir ofte angripet kort tid etter at de blir offentlig.', 'Oppdateringer bør testes før de tas i bruk på viktige systemer.', 'Å ikke oppdatere er som oftest farligere enn å oppdatere.'],
+      reflection: ['Hva skjer hvis et sikkerhetshull ikke blir lappet før angriperne finner det?', 'Hvorfor bør oppdateringer testes før de tas i bruk på driftssystemer?']
+    },
+    {
+      id: 'k8_endepunkt',
+      title: 'Konfigurer endepunktsbeskyttelse',
+      prompt: 'Du vil beskytte alle maskiner mot skadelig programvare. Hvilken løsning passer best for en bedrift med mange maskiner?',
+      type: 'mc',
+      options: ['Sentralt administrert endepunktsbeskyttelse som dekker alle maskiner', 'Gratis antivirus installert manuelt på noen maskiner', 'Ingen beskyttelse, det koster bare ytelse'],
+      correct: 0,
+      hints: ['Med mange maskiner er det vanskelig å oppdatere hver enkelt manuelt.', 'Sentral administrasjon gjør det mulig å se status og oppdatere alle samtidig.', 'Ingen beskyttelse gjør maskinene åpne for skadelig programvare.'],
+      reflection: ['Hva er fordelene med å administrere beskyttelsen sentralt?', 'Hva skal du gjøre hvis endepunktsbeskyttelsen varsler om en trussel?']
+    },
+    {
+      id: 'k9_mfa',
+      title: 'Sett opp multifaktor-godkjenning',
+      prompt: 'Du vil at innlogging til viktige systemer skal kreve mer enn bare et passord. Hvilket verktøy aktiverer du?',
+      type: 'mc',
+      options: ['Multifaktor-godkjenning (MFA) som krever et ekstra bevis for identitet', 'Et sterkere passord for alle', 'Ingen ekstra sikring, passord er nok'],
+      correct: 0,
+      hints: ['Selv om passordet blir stjålet, trenger angriperen noe mer for å komme inn.', 'Det ekstra beviset kan være en kode fra en app eller en sikkerhetsnøkkel.', 'Et passord alene er ett eneste angrepspunkt.'],
+      reflection: ['Hva skjer med sikkerheten hvis passordet blir lækket men MFA er aktivert?', 'Hvilke former kan det ekstra beviset for identitet ha?']
+    },
+    {
+      id: 'k10_incident',
+      title: 'Håndter sikkerhetshendelsen',
+      prompt: 'Du har bekreftet at et brudd har skjedd. Hva er det første og viktigste å gjøre?',
+      type: 'mc',
+      options: ['Isoler det berørte systemet fra nettverket og dokumenter hva som skjedde', 'Slett alle loggene for å skjule hva som skjedde', 'La systemet fortsette å kjøre som ingenting har skjedd'],
+      correct: 0,
+      hints: ['Det første målet er å stoppe at angrepet spreder seg til flere systemer.', 'Dokumentasjon gjør det mulig å forstå omfanget og forhindre gjentakelse.', 'Å slette beviser gjør det vanskeligere å undersøke og rapportere.'],
+      reflection: ['Hvorfor er isolering av det berørte systemet et tidlig skritt?', 'Hvem bør informeres om et bekreftet sikkerhetsbrudd?']
+    },
+    {
+      id: 'k11_harden',
+      title: 'Hardn systemet',
+      prompt: 'Du vil gjøre systemet vanskeligere å angripe generelt. Hva bør du gjøre?',
+      type: 'mc',
+      options: ['Slå av unødvendige tjenester, oppdater programvare og stram tilgangskontroll', 'La alle tjenester kjøre for at ingenting skal stoppe', 'Gi alle brukere full tilgang til alt'],
+      correct: 0,
+      hints: ['Hver tjeneste som kjører er et mulig angrepspunkt.', 'Hardening handler om å redusere angrepsflaten og kontrollere tilgang.', 'Full tilgang for alle er det motsatte av sikring.'],
+      reflection: ['Hva betyr det å «hardene» et system?', 'Hvilke tjenester kan ofte slås av uten at det påvirker drift?']
+    },
+    {
+      id: 'k12_revisjon',
+      title: 'Bekreft at systemet er tryggere',
+      prompt: 'Før du avslutter, må du bekrefte at de viktigste sikringene er på plass. Hva sjekker du?',
+      type: 'mc',
+      options: ['At logg, passord, åpne porter, rettigheter, brannmur, oppdateringer, endepunktsbeskyttelse og MFA er vurdert', 'At skrivebordet har en fin bakgrunn', 'At alle brukerne har administrator-rettigheter'],
+      correct: 0,
+      hints: ['Gå gjennom de områdene du har jobbet med i spillet.', 'Utseende og ekstra rettigheter har ingen forbindelse med sikring.', 'En revisjon bekrefter at tiltakene faktisk er gjennomført.'],
+      reflection: ['Hva var det viktigste tiltaket du gjennomførte?', 'Hva ville du gjort først hvis bruddet skjedde i virkeligheten?']
+    }
+  ]
+};</script>
+<script src="../assets/engine.js"></script>
+</div>
+</body>
+</html>

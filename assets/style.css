@@ -1,0 +1,74 @@
+/* Driftstøtte læringsspill — felles stil */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #0b0c10;
+  color: #e8e8e8;
+  line-height: 1.55;
+}
+.shell { max-width: 760px; margin: 0 auto; padding: 24px; }
+header.game-header {
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: #11141c;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.room { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #7aa2ff; font-weight: 700; }
+header h1 { margin: 0; font-size: 20px; font-weight: 700; color: #f0f0f0; }
+.sub { font-size: 13px; color: #9aa3b2; margin: 0; }
+.meta { display: flex; gap: 10px; font-size: 12px; color: #7aa2ff; margin-top: 8px; }
+.meta span { border: 1px solid #2a2f3a; padding: 2px 8px; border-radius: 10px; cursor: default; }
+.meta span.clickable { cursor: pointer; }
+.meta span.clickable:hover { border-color: #7aa2ff; }
+.stage-card {
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  background: #11141c;
+}
+.stage-card h2 { margin: 0 0 8px 0; font-size: 16px; color: #7aa2ff; }
+.stage-card p { margin: 0 0 12px 0; font-size: 14.5px; color: #d7d9e0; }
+label { display: block; margin: 7px 0; font-size: 14px; cursor: pointer; }
+input[type="text"], input[type="number"], textarea, select {
+  width: 100%; max-width: 320px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid #2a2f3a; background: #0d0f16; color: #e8e8e8; font-size: 14px; margin-top: 6px;
+}
+button {
+  border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px;
+  cursor: pointer; font-weight: 600; margin-top: 8px;
+}
+button.primary { background: #7aa2ff; color: #0b0c10; }
+button.primary:hover { background: #9bbbff; }
+button.ghost { background: transparent; border: 1px solid #2a2f3a; color: #9aa3b2; }
+button.ghost:hover { border-color: #7aa2ff; color: #7aa2ff; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.hint { margin-top: 8px; font-size: 13px; color: #b8c2d6; padding: 8px 12px; border-left: 3px solid #2a2f3a; background: #0d0f16; border-radius: 0 6px 6px 0; }
+.hint b { color: #7aa2ff; }
+.msg { margin-top: 8px; font-size: 14px; font-weight: 600; min-height: 20px; }
+.ok { color: #7fd07f; }
+.bad { color: #ff7f7f; }
+.progress { font-size: 12px; color: #7aa2ff; margin-bottom: 8px; }
+.reflection { border: 1px solid #2a2f3a; border-radius: 10px; padding: 16px 20px; background: #0d0f16; margin-top: 14px; }
+.reflection h3 { margin: 0 0 8px 0; font-size: 15px; color: #7aa2ff; }
+.reflection ol { margin: 4px 0 10px 0; padding-left: 20px; color: #d7d9e0; font-size: 14px; }
+.reflection ol li { margin-bottom: 6px; }
+.reflection label { font-size: 13px; color: #9aa3b2; }
+.reflection textarea { width: 100%; height: 80px; margin-top: 6px; border-radius: 6px; border: 1px solid #2a2f3a; background: #0b0c10; color: #e8e8e8; padding: 8px 10px; font: inherit; resize: vertical; }
+footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid #2a2f3a; font-size: 12px; color: #6b7280; text-align: center; }
+.hidden { display: none !important; }
+/* Landing */
+.hero { text-align: center; padding: 46px 20px 20px 20px; }
+.hero h1 { font-size: 28px; margin: 0 0 8px 0; color: #f0f0f0; }
+.hero p { font-size: 15px; color: #9aa3b2; max-width: 620px; margin: 0 auto 26px auto; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 22px; }
+.card { border: 1px solid #2a2f3a; border-radius: 10px; padding: 20px; background: #11141c; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; color: #7aa2ff; font-size: 16px; }
+.card p { font-size: 13.5px; color: #d7d9e0; margin: 0 0 0 0; }
+.card .tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #7aa2ff; font-weight: 700; margin-bottom: 6px; }
+.btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+.btn-big { padding: 14px 26px; font-size: 15px; }

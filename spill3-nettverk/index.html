@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nettverkslabyrinten — gjenopprett tilkoblingen</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="shell">
+<script>window.GAME = {
+  id: 'nettverk',
+  room: 'NETTVERK',
+  title: 'Nettverkslabyrinten — gjenopprett tilkoblingen',
+  story: 'Nettverket er nede og enhetene kan ikke kommunisere. Du må konfigurere riktig for å få forbindelsen tilbake. Hver etappe er et skutt i labyrinten.',
+  stages: [
+    {
+      id: 'n1_topologi',
+      title: 'Forstå hvordan nettverket er bygget opp',
+      prompt: 'Før du endrer noe, må du vite hvilke enheter som er koblet til hverandre. Hvilket verktøy eller hvilken metode bruker du for å kartlegge nettverkstopologien?',
+      type: 'mc',
+      options: ['Gå gjennom nettverksdiagram, kabler og hvilke enheter som er tilkoblet', 'Gjette hvilke IP-adresser som brukes', 'Slå av alle switchene og se hva som slutter å fungere'],
+      correct: 0,
+      hints: ['En god oversikt over kabler, switcher og enheter er grunnlaget.', 'Å gjette kan føre til at du kobler fra det som faktisk fungerer.', 'Å slå av utstyr er ikke en kontrollerte måte å kartlegge på.'],
+      reflection: ['Hvorfor er det nyttig med en oppdatert nettverksdokumentasjon?', 'Hva kan skje hvis du endrer konfigurasjon uten å kjenne topologien?']
+    },
+    {
+      id: 'n2_ip',
+      title: 'Konfigurer IP-adressering',
+      prompt: 'En ny maskin skal kobles til nettverket 10.0.0.0/24. Velg en gyldig IP-adresse, undernettmaske og standardgateway for maskinen.',
+      type: 'mc',
+      options: ['IP 10.0.0.100, mask 255.255.255.0, gateway 10.0.0.1', 'IP 10.0.0.100, mask 255.0.0.0, gateway 10.0.0.1', 'IP 192.168.1.100, mask 255.255.255.0, gateway 10.0.0.1'],
+      correct: 0,
+      hints: ['Adressen må tilhøre det samme undernettet som gatewayen og de andre enhetene.', '255.255.255.0 passer til et /24-undernett.', 'Gatewayen bør være i samme undernett som maskinen.'],
+      reflection: ['Hva skjer hvis en maskin får en adresse utenfor undernettet?', 'Hvorfor må undernettmasken være lik for enhetene som skal kommunisere?']
+    },
+    {
+      id: 'n3_vlan',
+      title: 'Sett opp et virtuelt lokalt nettverk (VLAN)',
+      prompt: 'Du vil skille driftstøtte-maskinene fra gjestenettverket på samme fysiske switch. Hva konfigurerer du?',
+      type: 'mc',
+      options: ['Forskjellige VLAN på switchportene som enhetene er tilkoblet', 'Én stor VLAN for alle enheter', 'Slå av VLAN helt'],
+      correct: 0,
+      hints: ['VLAN gjør det mulig å separere trafikk logisk på samme fysiske utstyr.', 'Enheter i forskjellige VLAN kan ikke kommunisere direkte uten ruting.', 'Å slå av VLAN fjerner skillet mellom gruppene.'],
+      reflection: ['Hva er fordelen med å separere nettverket i VLAN?', 'Hva kreves det for at enheter i forskjellige VLAN skal kunne snakke sammen?']
+    },
+    {
+      id: 'n4_routing',
+      title: 'Konfigurer ruting mellom nettverk',
+      prompt: 'To undernett skal kunne kommunisere, men de er koblet til forskjellige ruter-grenseflater. Hva må du konfigurere?',
+      type: 'mc',
+      options: ['Ruting slik at ruteren kjenner til begge undernett og kan videresende trafikke', 'Koble de to undernett direkte med en kabel uten ruter', 'La enhetene finne hverandre selv'],
+      correct: 0,
+      hints: ['Ruteren må vite hvilke undernett som finnes og hvordan den når dem.', 'Uten ruting vet ruteren ikke hvor den skal sende trafikk mellom undernett.', 'Enkeltkabler løser ikke adressering mellom ulike nettverk.'],
+      reflection: ['Hva gjør en ruter i et nettverk?', 'Hva skjer hvis ruteren ikke har en rute til et undernett?']
+    },
+    {
+      id: 'n5_dhcprelay',
+      title: 'Sett opp DHCP-relay',
+      prompt: 'DHCP-serveren står i et annet undernett enn klientene, og klientene får ingen adresse. Hva konfigurerer du på ruteren eller switchen?',
+      type: 'mc',
+      options: ['DHCP-relay (hjelpeadresse) som videresender forespørsler til DHCP-serveren', 'En ny DHCP-server i hvert undernett', 'Slå av DHCP helt'],
+      correct: 0,
+      hints: ['DHCP-forespørsler starter som lokale meldinger som ikke krysser ruter-grenseflater.', 'Relay gjør det mulig for forespørslene å nå DHCP-serveren i et annet undernett.', 'En DHCP-server per undernett er ofte mer arbeid enn nødvendig.'],
+      reflection: ['Hva er fordelene med én sentral DHCP-server med relay?', 'Hva skjer hvis klientene ikke får en IP-adresse?']
+    },
+    {
+      id: 'n6_dnsforward',
+      title: 'Konfigurer DNS-videresending',
+      prompt: 'Den interne DNS-serveren kan ikke finne adresser på internett. Hva må du konfigurere?',
+      type: 'mc',
+      options: ['En videresending (forwarder) til en ekstern DNS-server', 'Slå av DNS helt', 'Skrive alle internettadresser manuelt i en fil'],
+      correct: 0,
+      hints: ['Den interne serveren kan spørre en annen server når den selv ikke har svaret.', 'En videresending peker til en server som kan løse adresser på internett.', 'Å skrive adresser manuelt skal ikke skalere.'],
+      reflection: ['Hva skjer med nettlesing hvis DNS ikke kan finne adresser?', 'Hvorfor vil en bedrift ha sin egen DNS-server i stedet for bare å bruke eksterne?']
+    },
+    {
+      id: 'n7_nat',
+      title: 'Sett opp Network Address Translation',
+      prompt: 'Flere interne enheter deler én offentlig IP-adresse når de går ut på internett. Hvilken teknologi gjør dette mulig?',
+      type: 'mc',
+      options: ['Network Address Translation (NAT) på ruteren eller brannmuren', 'Gi hver enhet sin egen offentlige IP-adresse', 'Slå av IP-adressering helt'],
+      correct: 0,
+      hints: ['NAT gjør det mulig for mange interne adresser å dele én adresse ut mot internett.', 'Ruteren oversetter adressen når trafikk går ut og inn.', 'En offentlig adresse per enhet er ofte dyrt og unødvendig.'],
+      reflection: ['Hva er fordelen med NAT for en bedrift?', 'Hva skjer med returtrafikken når NAT er på plass?']
+    },
+    {
+      id: 'n8_switch',
+      title: 'Konfigurer switchporter (tilgang og trunk)',
+      prompt: 'En port skal koble til én enkelt datamaskin. En annen port skal koble til en annen switch og bære flere VLAN. Hva velger du?',
+      type: 'mc',
+      options: ['Tilgangsport (access) til datamaskinen, trunk-port til den andre switchen', 'Trunk-port til datamaskinen, tilgangsport til switchen', 'Samme type port på begge'],
+      correct: 0,
+      hints: ['En tilgangsport bærer vanligvis ett VLAN til én enhet.', 'En trunk-port kan bære flere VLAN mellom switcher.', 'Blandet opp kan føre til at VLAN blandes sammen eller ikke fungerer.'],
+      reflection: ['Hva er forskjellen på en tilgangsport og en trunk-port?', 'Hva skjer hvis du setter en datamaskin på en trunk-port?']
+    },
+    {
+      id: 'n9_test',
+      title: 'Test at nettverket fungerer',
+      prompt: 'Du vil verifisere at to enheter kan kommunisere. Hvilke verktøy bruker du?',
+      type: 'mc',
+      options: ['ping for å sjekke svar og tracetrute (traceroute) for å se veien', 'Åpne en nettside på en annen maskin', 'Start om ruteren'],
+      correct: 0,
+      hints: ['ping bekrefter om en enhet er nåbar over nettverket.', 'tracetrute viser hvilke ruter og enheter trafikk passerer på veien.', 'Å starte om utstyr tester ikke om tilkoblingen fungerer.'],
+      reflection: ['Hva svarer «ping» egentlig på?', 'Hvordan hjelper tracetrute når tilkoblingen er brutt?']
+    },
+    {
+      id: 'n10_feilsok',
+      title: 'Finn og feilrett tilkoblingsproblem',
+      prompt: 'En maskin kan ikke nå en annen enhet i samme undernett. ping gir svar. Hva kan være årsaken?',
+      type: 'mc',
+      options: ['Feil undernettmaske, brannmur som blokkerer, eller koble til feil switch-port', 'Maskinen har for mye minne', 'Skjermen er slått av'],
+      correct: 0,
+      hints: ['Selv om ping svarer, kan andre typer trafikke blokkeres eller adressering være feil.', 'Undernettmaske bestemmer hvilke adresser maskinen mener er lokalt nettverk.', 'Skjerm og minne påvirker ikke nettverkstilkoblingen.'],
+      reflection: ['Hvilke lag i nettverket kan være skyld i et tilkoblingsproblem?', 'Hvordan skiller du mellom et adresseproblem og et brannmurproblem?']
+    },
+    {
+      id: 'n11_sikre',
+      title: 'Sikre nettverksenheter',
+      prompt: 'Du vil at kun autoriserte skal kunne endre konfigurasjonen på nettverksenheterna. Hva gjør du?',
+      type: 'mc',
+      options: ['Sett sterke administrator-passord og begrens hvem som kan koble til for administrering', 'La standardpassordet stå på alle enheter', 'La alle ansatte administrere utstyret'],
+      correct: 0,
+      hints: ['Standardpassord er lett å finne og et av de første angriperne prøver.', 'Administrasjonsadgang bør være begrenset til de som trenger det.', 'Å la alle administrere øker risikoen for feil og angrep.'],
+      reflection: ['Hva er risikoen med standardpassord på nettverksutstyr?', 'Hvorfor bør administrering skje fra et kontrollert nettverk?']
+    },
+    {
+      id: 'n12_bekreft',
+      title: 'Bekreft at nettverket er oppe',
+      prompt: 'Før du avslutter, må du bekrefte at nettverket er gjenopprettet. Hva sjekker du sist?',
+      type: 'mc',
+      options: ['At adresser, VLAN, ruting, DHCP-relay, DNS, NAT, switchporter og tilkobling fungerer som de skal', 'At alle blinkelysene på utstyret er grønne', 'At kablerna er like lange'],
+      correct: 0,
+      hints: ['Gå gjennom konfigurasjonen du har satt opp et etter ett.', 'Blinkelys indikerer strøm og link, ikke at tjenestene fungerer.', 'Kabelens lengde sier ingenting om nettverksfunksjonen.'],
+      reflection: ['Hva var den vanskeligste delen av å få nettverket opp igjen?', 'Hvordan vet du at tilkoblingen er stabil, ikke bare midlertidig?']
+    }
+  ]
+};</script>
+<script src="../assets/engine.js"></script>
+</div>
+</body>
+</html>
