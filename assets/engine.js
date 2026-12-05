@@ -1,11 +1,16 @@
 /* Driftstøtte læringsspill — felles motor. Leser window.GAME. */
 (function(){
   const PREFIX = 'driftstote_';
-  const MAX_FAIL = 2;
-  const MAX_HINTS = 3;
 
   const game = window.GAME;
   if (!game) { console.error('Driftstøtte: ingen GAME-konfig er definert'); return; }
+  // Valider minimalt GAME-objekt
+  if (!game.id || !game.stages || !Array.isArray(game.stages) || game.stages.length === 0) {
+    console.error('Driftstøtte: GAME mangler påkrevde felt (id, stages[])'); return;
+  }
+
+  const MAX_FAIL = (game.config && game.config.maxFail) || 2;
+  const MAX_HINTS = (game.config && game.config.maxHints) || 3;
 
   let state = {
     stageIndex: 0,
@@ -22,9 +27,17 @@
     try {
       const raw = localStorage.getItem(PREFIX + game.id);
       if (raw) state = Object.assign(state, JSON.parse(raw));
-    } catch(e){}
+    } catch(e){
+      console.error('Driftstøtte: kunne ikke laste lagret fremgang', e);
+    }
   }
-  function save(){ localStorage.setItem(PREFIX + game.id, JSON.stringify(state)); }
+  function save(){
+    try {
+      localStorage.setItem(PREFIX + game.id, JSON.stringify(state));
+    } catch(e){
+      console.error('Driftstøtte: kunne ikke lagre fremgang', e);
+    }
+  }
 
   function escHtml(t){
     return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]));
@@ -53,24 +66,24 @@
 
   function renderControls(stage){
     if (stage.type === 'mc'){
-      let html = '<div style="margin-top:8px;">';
+      let html = '<div style="margin-top:8px;" role="radiogroup" aria-label="Svaralternativer">';
       (stage.options || []).forEach((opt, i)=>{
-        html += '<label><input type="radio" name="ans" value="'+i+'" style="margin-right:6px;"> '+escHtml(opt)+'</label>';
+        html += '<label><input type="radio" name="ans" value="'+i+'" style="margin-right:6px;" aria-label="'+escHtml(opt)+'"> '+escHtml(opt)+'</label>';
       });
       html += '</div>';
       html += '<button class="primary" id="submitBtn">Svar</button>';
       return html;
     }
     if (stage.type === 'check'){
-      let html = '<div style="margin-top:8px;">Velg alle som passer:</div>';
+      let html = '<div style="margin-top:8px;" role="group" aria-label="Flervalgsalternativer">Velg alle som passer:</div>';
       (stage.options || []).forEach((opt, i)=>{
-        html += '<label style="margin:6px 0;"><input type="checkbox" name="ans" value="'+i+'" style="margin-right:8px;"> '+escHtml(opt)+'</label>';
+        html += '<label style="margin:6px 0;"><input type="checkbox" name="ans" value="'+i+'" style="margin-right:8px;" aria-label="'+escHtml(opt)+'"> '+escHtml(opt)+'</label>';
       });
       html += '<button class="primary" id="submitBtn">Svar</button>';
       return html;
     }
     // text
-    return '<div style="margin-top:8px;"><input type="text" id="ansTxt" placeholder="Skriv svaret her…"></div>'
+    return '<div style="margin-top:8px;"><input type="text" id="ansTxt" placeholder="Skriv svaret her…" aria-label="Tekstsvar"></div>'
            + '<button class="primary" id="submitBtn">Svar</button>';
   }
 
@@ -182,6 +195,9 @@
     document.getElementById('diffChip').onclick = ()=>{
       state.difficulty = state.difficulty === 'normal' ? 'easy' : 'normal';
       state.failures = 0;
+      // Nullstill hint-indeks for nåværende etappe ved bytte av vanskelighetsgrad
+      const stage = curStage();
+      if (stage && stage.id) state.hintIndex[stage.id] = 0;
       save(); render();
     };
 
