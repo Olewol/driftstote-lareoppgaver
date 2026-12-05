@@ -14,7 +14,8 @@
     completed: {},          // stageId -> true
     reflections: {},        // stageId -> tekst
     hintIndex: {},          // stageId -> neste hint (0..n)
-    finished: false
+    finished: false,
+    introShown: false
   };
 
   function load(){
@@ -155,7 +156,7 @@
     refl.appendChild(btn);
     app.appendChild(refl);
     document.getElementById('restart').onclick = ()=>{
-      state = { stageIndex:0, difficulty:'normal', failures:0, completed:{}, reflections:{}, hintIndex:{}, finished:false };
+      state = { stageIndex:0, difficulty:'normal', failures:0, completed:{}, reflections:{}, hintIndex:{}, finished:false, introShown:false };
       save(); render();
     };
   }
@@ -185,13 +186,17 @@
     };
 
     // introdusjon på første etapp
-    if (state.stageIndex === 0 && !done){
+    if (state.stageIndex === 0 && !done && !state.introShown){
       const story = document.createElement('div');
       story.className = 'stage-card';
       story.innerHTML = '<p style="font-style:italic;color:#9aa3b2;">'+escHtml(game.story||'')+'</p>'
         + '<p style="margin-top:8px;"><button class="primary" id="startBtn">Start oppgaven</button></p>';
       app.appendChild(story);
-      document.getElementById('startBtn').onclick = ()=>render();
+      document.getElementById('startBtn').onclick = ()=>{
+        state.introShown = true;
+        save();
+        render();
+      };
       return;
     }
 
